@@ -7,15 +7,49 @@ export const portfolioData = {
   email: "pubudinithamali@gmail.com",
   github: "https://github.com/pubudini-rathnayake",
   linkedin: "https://www.linkedin.com/in/pubudini-rathnayake-388b062b7",
+  researchgate: "https://www.researchgate.net/profile/Pubudini-Rathnayake",
   location: "Sri Lanka",
+  availability: "Available for opportunities",
 
-  about: `I'm a Full Stack Developer currently pursuing a Bachelor's degree 
-  specializing in Artificial Intelligence. I'm deeply passionate about 
-  Natural Language Processing and Multilingual Development — building systems 
-  that understand and communicate across languages and cultures, including 
-  my native Sinhala. I love bridging the gap between cutting-edge AI research 
-  and real-world web applications, from crafting elegant frontends to designing 
-  robust backend APIs.`,
+  multilingualIntros: [
+    {
+      code: "en",
+      label: "EN",
+      greeting: "Hi, I'm",
+      title: "Full Stack Developer",
+      subtitle: "BSc in AI | Passionate about NLP & Multilingual Development",
+      tagline:
+        "I build intelligent, multilingual web experiences — from pixel to model.",
+    },
+    {
+      code: "si",
+      label: "සිංහල",
+      greeting: "ආයුබෝවන්, මම",
+      title: "Full Stack & AI Developer",
+      subtitle: "කෘත්‍රිම බුද්ධි උපාධි අපේක්ෂිකා | NLP සහ බහුභාෂා පද්ධති",
+      tagline:
+        "සිංහල සහ බහුභාෂා AI තාක්ෂණයෙන් බුද්ධිමත් වෙබ් අත්දැකීම් නිර්මාණය කරමි.",
+    },
+    {
+      code: "ja",
+      label: "日本語",
+      greeting: "こんにちは、私は",
+      title: "AI・フルスタック開発者",
+      subtitle: "AI専攻 | 自然言語処理（NLP）・多言語システム開発",
+      tagline:
+        "多言語に対応したインテリジェントなWeb体験を、モデルからUIまで構築します。",
+    },
+  ] as const,
+
+  education: {
+    degree: "BSc (Hons) in Information Technology",
+    specialization: "Specializing in Artificial Intelligence",
+    institution: "SLIIT — Sri Lanka Institute of Information Technology",
+    status: "Currently in Year 3",
+  },
+
+  about:
+    "I'm a Full Stack Developer currently pursuing a Bachelor's degree specializing in Artificial Intelligence. I'm deeply passionate about Natural Language Processing and Multilingual Development — building systems that understand and communicate across languages and cultures, including my native Sinhala. I love bridging the gap between cutting-edge AI research and real-world web applications, from crafting elegant frontends to designing robust backend APIs.",
 
   skills: {
     languages: ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL"],
@@ -55,7 +89,7 @@ export const portfolioData = {
       "Microsoft SQL Server",
       "Netlify",
       "IntelliJ IDEA",
-      "Pycharm",
+      "PyCharm",
       "Microsoft Visual Studio Code",
       "Microsoft Azure",
       "Postman",
@@ -65,18 +99,59 @@ export const portfolioData = {
   languages: [
     {
       name: "English",
+      nativeName: "English",
       level: "Professional",
+      percent: 90,
       cert: "IELTS Academic — Band Score 7.0",
     },
     {
       name: "Japanese",
+      nativeName: "日本語",
       level: "Conversational",
+      percent: 65,
       cert: "JLPT N5 & N4 — Mainichi Japanese Language School",
     },
     {
       name: "Sinhala",
+      nativeName: "සිංහල",
       level: "Native",
-      cert: "",
+      percent: 100,
+      cert: "Mother tongue",
+    },
+  ],
+
+  milestones: [
+    {
+      period: "Year 3 · Ongoing",
+      title: "BSc (Hons) in IT — Artificial Intelligence",
+      org: "SLIIT (Sri Lanka Institute of Information Technology)",
+      detail:
+        "Specializing in Machine Learning, Natural Language Processing, Intelligent Agents, and Full-Stack Systems.",
+      tag: "Education",
+    },
+    {
+      period: "AI & Full-Stack",
+      title: "Building Bilingual & RAG-Powered Apps",
+      org: "Independent & Academic Projects",
+      detail:
+        "Engineered Student Reflection AI (bilingual Sinhala/English wellness platform) and an NLP Research Assistant powered by LangChain & ChromaDB.",
+      tag: "Engineering",
+    },
+    {
+      period: "Certification",
+      title: "JLPT N5 & N4 — Japanese Language",
+      org: "Mainichi Japanese Language School",
+      detail:
+        "Developed conversational Japanese proficiency, fueling hands-on interest in multilingual NLP and cross-lingual AI.",
+      tag: "Language",
+    },
+    {
+      period: "Certification",
+      title: "IELTS Academic — Band 7.0",
+      org: "International English Language Testing System",
+      detail:
+        "Demonstrated strong professional and academic English communication for research and global engineering teams.",
+      tag: "Language",
     },
   ],
 

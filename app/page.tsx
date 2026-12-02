@@ -5,16 +5,23 @@ import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import FloatingCLI from "@/components/FloatingCLI";
+import NeuralBackground from "@/components/NeuralBackground";
 
 export default function Home() {
   return (
-    <main className="grid-bg">
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
+    <main className="relative grid-bg overflow-x-clip">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <NeuralBackground />
+      <div id="main-content" className="relative z-10">
+        <Navbar />
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </div>
       <FloatingCLI />
     </main>
   );
