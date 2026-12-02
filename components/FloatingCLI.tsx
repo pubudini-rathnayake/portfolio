@@ -28,15 +28,16 @@ const commands: Record<string, () => string[]> = {
       (p, i) => `${i + 1}. ${p.title} — ${p.tags.join(", ")}`,
     ),
   contact: () => [
-    `✉️  Email    : ${portfolioData.email}`,
-    `🐙  GitHub   : ${portfolioData.github}`,
-    `💼  LinkedIn : ${portfolioData.linkedin}`,
+    `✉️  Email        : ${portfolioData.email}`,
+    `🐙  GitHub       : ${portfolioData.github}`,
+    `💼  LinkedIn     : ${portfolioData.linkedin}`,
+    `🔬  ResearchGate : ${portfolioData.researchgate}`,
   ],
   education: () => [
-    "🎓 BSc (Hons) Information Technology",
-    "📌 Specialization: Artificial Intelligence",
-    "🏫 SLIIT — Sri Lanka Institute of Information Technology",
-    "📅 Currently in Year 3",
+    `🎓 ${portfolioData.education.degree}`,
+    `📌 ${portfolioData.education.specialization}`,
+    `🏫 ${portfolioData.education.institution}`,
+    `📅 ${portfolioData.education.status}`,
   ],
   languages: () =>
     portfolioData.languages.map(
@@ -75,6 +76,20 @@ export default function FloatingCLI() {
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const handleOpenEvent = () => setIsOpen(true);
+
+    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("open-portfolio-cli", handleOpenEvent);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("open-portfolio-cli", handleOpenEvent);
+    };
+  }, []);
 
   const handleCommand = (cmd: string) => {
     const trimmed = cmd.trim().toLowerCase();
@@ -131,10 +146,13 @@ export default function FloatingCLI() {
     <div className="fixed bottom-6 right-6 z-50">
       {/* Toggle Button */}
       <motion.button
+        type="button"
+        aria-label={isOpen ? "Close interactive terminal" : "Open interactive terminal"}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="w-12 h-12 rounded-full bg-[#020817] border border-blue-500/50 text-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/20 hover:border-blue-400 hover:shadow-blue-400/30 transition-all duration-200"
+        className="w-12 h-12 rounded-full bg-slate-900 border border-teal-500/40 text-teal-300 dark:bg-[#060914] dark:border-blue-500/50 dark:text-blue-400 flex items-center justify-center shadow-lg shadow-slate-900/25 dark:shadow-blue-500/20 hover:border-teal-400 transition-all duration-200 cursor-pointer"
       >
         <span className="text-lg">{isOpen ? "✕" : ">_"}</span>
       </motion.button>
@@ -147,7 +165,7 @@ export default function FloatingCLI() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-16 right-0 w-[340px] md:w-[420px] rounded-2xl border border-blue-500/20 bg-[#020817]/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden"
+            className="absolute bottom-16 right-0 w-[calc(100vw-3rem)] max-w-[420px] rounded-2xl border border-blue-500/20 bg-[#020817]/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden"
           >
             {/* Title Bar */}
             <div className="flex items-center gap-2 px-4 py-3 border-b border-blue-500/10 bg-blue-500/5">
@@ -186,6 +204,7 @@ export default function FloatingCLI() {
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Terminal command input"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
