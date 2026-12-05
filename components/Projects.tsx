@@ -22,7 +22,7 @@ export default function Projects() {
         >
           <div>
             <p className="text-teal-700 dark:text-teal-400 text-xs font-mono font-semibold tracking-widest uppercase mb-3">
-              03 / Selected Work
+              04 / Selected Work
             </p>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
               Projects
