@@ -49,7 +49,7 @@ export const portfolioData = {
   },
 
   about:
-    "I'm a Full Stack Developer currently pursuing a Bachelor's degree specializing in Artificial Intelligence. I'm deeply passionate about Natural Language Processing and Multilingual Development — building systems that understand and communicate across languages and cultures, including my native Sinhala. I love bridging the gap between cutting-edge AI research and real-world web applications, from crafting elegant frontends to designing robust backend APIs.",
+    "I'm an AI Engineer Intern at Sri Lanka Telecom PLC and an IT undergraduate specializing in Artificial Intelligence at SLIIT. My work spans AI-agent backend services, cloud integrations and React/TypeScript interfaces. I'm especially interested in Natural Language Processing and multilingual development, turning AI ideas into practical applications with reliable APIs and intuitive user experiences.",
 
   skills: {
     languages: ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL"],
@@ -92,6 +92,10 @@ export const portfolioData = {
       "PyCharm",
       "Microsoft Visual Studio Code",
       "Microsoft Azure",
+      "AWS S3",
+      "Amazon DynamoDB",
+      "Amazon Cognito",
+      "LocalStack",
       "Postman",
     ],
   },
@@ -152,6 +156,32 @@ export const portfolioData = {
       detail:
         "Demonstrated strong professional and academic English communication for research and global engineering teams.",
       tag: "Language",
+    },
+  ],
+
+  experience: [
+    {
+      role: "AI Engineer Intern",
+      company: "Sri Lanka Telecom PLC (SLT)",
+      period: "July 2026 – Present",
+      summary:
+        "Contributing to an AI-assisted customer engagement platform as part of a development team, spanning agent functionality, backend services, cloud integration and administrative interfaces.",
+      contributions: [
+        "Developed React and TypeScript administrative interfaces for dashboards, AI-agent management, communication channels and user workflows.",
+        "Implemented backend functionality for AI-agent routing, conversation management, document handling and live-agent handoff.",
+        "Contributed to AWS-integrated services using S3, DynamoDB and Cognito, alongside API integration, debugging, testing and documentation.",
+      ],
+      technologies: [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "AWS S3",
+        "DynamoDB",
+        "Amazon Cognito",
+        "Git",
+      ],
     },
   ],
 
